@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { toast } from "react-hot-toast";
-import { useAccount, useSignTypedData } from "wagmi";
+import { useConnection, useSignTypedData } from "wagmi";
 import { intentsApi } from "@/lib/api";
 import { StorageNetwork } from "@/lib/types/api";
 
@@ -49,8 +49,8 @@ export default function UploadModal({
   onClose,
   onUploadSuccess,
 }: UploadModalProps) {
-  const { address } = useAccount();
-  const { signTypedDataAsync } = useSignTypedData();
+  const { address } = useConnection();
+  const { mutateAsync: signTypedDataAsync } = useSignTypedData();
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [network, setNetwork] = useState<StorageNetwork>("private");

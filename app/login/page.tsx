@@ -2,16 +2,16 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAccount, useAccountEffect, useSignMessage } from "wagmi";
+import { useConnection, useConnectionEffect, useSignMessage } from "wagmi";
 import { useAppKit } from "@reown/appkit/react";
 import type { Address } from "viem";
 import { authApi } from "@/lib/api";
 
 export default function LoginPage() {
   const { open } = useAppKit();
-  const { address, isConnected } = useAccount();
+  const { address, isConnected } = useConnection();
   const router = useRouter();
-  const { signMessageAsync } = useSignMessage();
+  const { mutateAsync: signMessageAsync } = useSignMessage();
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export default function LoginPage() {
     [router, signMessageAsync],
   );
 
-  useAccountEffect({
+  useConnectionEffect({
     onConnect({ address: connectedAddress }) {
       void authenticate(connectedAddress);
     },

@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAccount } from "wagmi";
+import { useConnection } from "wagmi";
 import { documentsApi } from "@/lib/api";
 
 type SearchResult = {
@@ -55,7 +55,7 @@ const UploadIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function SearchPage() {
   const router = useRouter();
-  const { address } = useAccount();
+  const { address } = useConnection();
 
   // State for UI
   const [activeTab, setActiveTab] = useState<"search" | "upload">("search");

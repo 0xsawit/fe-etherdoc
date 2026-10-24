@@ -1,6 +1,6 @@
 "use client";
 
-import { useAccount } from "wagmi";
+import { useConnection } from "wagmi";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
@@ -10,7 +10,7 @@ import UploadModal from "../components/UploadModal";
 import { Toaster } from "react-hot-toast";
 
 export default function DashboardPage() {
-  const { address, isConnected } = useAccount();
+  const { address, isConnected } = useConnection();
   const router = useRouter();
   const [activeSection, setActiveSection] = useState("documents");
   const [isUploadPopupOpen, setIsUploadPopupOpen] = useState(false);

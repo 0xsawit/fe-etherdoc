@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAccount } from "wagmi";
+import { useConnection } from "wagmi";
 
 export default function Home() {
   const router = useRouter();
-  const { isConnected } = useAccount();
+  const { isConnected } = useConnection();
 
   useEffect(() => {
     if (isConnected) {
